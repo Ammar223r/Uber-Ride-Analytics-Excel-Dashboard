@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Uber Data Analysis & Dashboard Case Study</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+        
+        @page {
+            size: A4;
+            margin: 1.2cm 1.5cm;
+            @bottom-center {
+                content: "صفحة " counter(page);
+                font-family: 'Cairo', sans-serif;
+                font-size: 9pt;
+                color: #64748B;
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+        
+        body {
+            font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #FFFFFF;
+            color: #1E293B;
+            line-height: 1.6;
+            font-size: 11pt;
+        }
+        
+        /* Header Banner */
+        .header-banner {
+            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+            color: #FFFFFF;
+            padding: 30px 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-banner h1 {
+            margin: 0 0 8px 0;
+            font-size: 22pt;
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+        
+        .header-banner p {
+            margin: 0;
+            font-size: 11pt;
+            color: #93C5FD;
+        }
+        
+        .meta-tags {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 9pt;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Section Styling */
+        .section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            font-size: 14pt;
+            font-weight: 700;
+            color: #0F172A;
+            border-right: 5px solid #2563EB;
+            padding-right: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Step Cards */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .step-card {
+            background-color: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 12px 15px;
+        }
+        
+        .step-header {
+            font-weight: 700;
+            font-size: 11pt;
+            color: #1E3A8A;
+            margin-bottom: 4px;
+        }
+        
+        .step-desc {
+            font-size: 9.5pt;
+            color: #475569;
+            margin: 0;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 9.5pt;
+        }
+        
+        th {
+            background-color: #1E293B;
+            color: #FFFFFF;
+            font-weight: 700;
+            padding: 8px 10px;
+            text-align: right;
+            border: 1px solid #334155;
+        }
+        
+        td {
+            padding: 7px 10px;
+            border: 1px solid #E2E8F0;
+            color: #334155;
+        }
+        
+        tr:nth-child(even) td {
+            background-color: #F8FAFC;
+        }
+        
+        /* KPI Grids */
+        .kpi-section {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+        
+        .kpi-section-header {
+            font-size: 11pt;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            color: #FFFFFF;
+        }
+        
+        .sec-blue { background-color: #1E3A8A; }
+        .sec-orange { background-color: #C2410C; }
+        .sec-green { background-color: #065F46; }
+        .sec-purple { background-color: #581C87; }
+        .sec-teal { background-color: #134E4A; }
+        
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .kpi-card {
+            background-color: #F8FAFC;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 10px 12px;
+            text-align: center;
+        }
+        
+        .kpi-title {
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        
+        .kpi-value {
+            font-size: 14pt;
+            font-weight: 800;
+            color: #0F172A;
+            margin: 2px 0;
+        }
+        
+        .kpi-sub {
+            font-size: 8pt;
+            color: #94A3B8;
+            font-style: italic;
+        }
+        
+        /* Chart List Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .chart-item {
+            background-color: #F8FAFC;
+            border-right: 4px solid #3B82F6;
+            border-top: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+            border-left: 1px solid #E2E8F0;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        
+        .chart-name {
+            font-weight: 700;
+            font-size: 9.5pt;
+            color: #1E293B;
+        }
+        
+        .chart-type {
+            font-size: 8.5pt;
+            color: #64748B;
+            font-weight: 600;
+        }
+        
+        .chart-desc {
+            font-size: 8.5pt;
+            color: #475569;
+            margin-top: 2px;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            padding-top: 10px;
+            border-top: 1px solid #E2E8F0;
+            text-align: center;
+            font-size: 8.5pt;
+            color: #94A3B8;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Banner -->
+    <div class="header-banner">
+        <h1>🚖 دراسة حالة: مشروع تحليل بيانات ولوحة تحكم أوبر</h1>
+        <p>Uber Ride-Hailing Data Analytics & Executive Dashboard Project</p>
+        <div class="meta-tags">
+            <span class="badge">📊 حجم البيانات: 148,767 رحلة</span>
+            <span class="badge">🛠️ الأدوات: Excel • Power Query • Pivot Tables</span>
+            <span class="badge">📅 إجمالي الإيرادات: $62.2M</span>
+        </div>
+    </div>
+
+    <!-- Section 1: 6 Steps -->
+    <div class="section">
+        <div class="section-title">🧭 أولاً: مراحل دورة تحليل البيانات الست (Data Analysis Lifecycle)</div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-header">1. الفهم والهدف (Ask & Define)</div>
+                <p class="step-desc">تحديد أسئلة العمل: قياس معدلات الإلغاء، أوقات الذروة، إيرادات الأسطول، وسلوك طلب العملاء.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">2. استكشاف البيانات (Prepare & Audit)</div>
+                <p class="step-desc">فحص 150,000 سجل عبر 19 عموداً، تدقيق المعرفات الفريدة، واكتشاف القيم الفارغة والتكرارات.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">3. التنظيف والمعالجة (Process & Clean)</div>
+                <p class="step-desc">معالجة 1,233 تكرار، ضبط التواريخ والأوقات، معالجة الفراغات في Power Query، وهندسة 6 أعمدة جديدة.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">4. التحليل والتجميع (Analyze & Aggregate)</div>
+                <p class="step-desc">بناء Pivot Tables لحساب الإيرادات، نسب الإلغاء، وسلوك الطلب الزمني والجغرافي بدقة.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">5. تصميم الداشبورد (Visualize & Dashboard)</div>
+                <p class="step-desc">بناء لوحة تحكم تفاعلية مقسمة لـ 5 أقسام رئيسية ببطاقات KPI ملونة و 12 رسماً بيانياً.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-header">6. التوصيات والرؤى (Act & Insights)</div>
+                <p class="step-desc">استخراج حلول استراتيجية لتقليل إلغاء السائقين (18%)، ودعم أوقات الذروة المسائية (18:00).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 2: Data Cleaning Problems -->
+    <div class="section">
+        <div class="section-title">🛠️ ثانياً: مشاكل جودة البيانات المنظفة في Power Query</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">المشكلة المكتشفة</th>
+                    <th style="width: 35%;">سبب المشكلة وتأثيرها</th>
+                    <th style="width: 40%;">الحل المنفذ في Power Query</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>تكرار المعرفات (Duplicate IDs)</b></td>
+                    <td>1,233 تكرار في عمود <code>Booking ID</code> يسبب تضخيم البيانات</td>
+                    <td><code>Remove Duplicates</code> على عمود المعرف والاحتفاظ بـ 148,767 صف</td>
+                </tr>
+                <tr>
+                    <td><b>تنسيق التاريخ والوقت</b></td>
+                    <td>أرقام تسلسلية (45922) وكسور عشرية (0.277)</td>
+                    <td>تحويل نوع البيانات إلى <code>Date</code> للتاريخ و <code>Time</code> للوقت</td>
+                </tr>
+                <tr>
+                    <td><b>فراغات أعمدة المؤشرات (Flags)</b></td>
+                    <td>أعمدة الإلغاء تحتوي على 1 فقط وباقي الخلايا <code>null</code></td>
+                    <td><code>Replace Values: null ➔ 0</code> وتحويل لنوع <code>Whole Number</code></td>
+                </tr>
+                <tr>
+                    <td><b>فراغات أسباب الإلغاء</b></td>
+                    <td>خلايا فارغة في أكثر من 85% للرحلات المكتملة</td>
+                    <td><code>Replace Values: null ➔ "Completed / N/A"</code></td>
+                </tr>
+                <tr>
+                    <td><b>طرق الدفع للرحلات الملغاة</b></td>
+                    <td>48,000 خلية فارغة في <code>Payment Method</code></td>
+                    <td><code>Replace Values: null ➔ "Not Applicable"</code></td>
+                </tr>
+                <tr>
+                    <td><b>الأسعار والمسافات والتقييمات</b></td>
+                    <td>فراغات طبيعية ناتجة عن الرحلات الملغاة وغير المكتملة</td>
+                    <td>الإبقاء عليها كـ <code>null</code> لضمان صحة دوال <code>AVERAGEIFS</code></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Page Break -->
+    <div class="page-break"></div>
+
+    <!-- Section 3: KPIs -->
+    <div class="section">
+        <div class="section-title">📊 ثالثاً: مؤشرات الأداء الرئيسية الشاملة (All KPIs Extracted)</div>
+        
+        <!-- 1. Financial -->
+        <div class="kpi-section">
+            <div class="kpi-section-header sec-blue">1. الأداء المالي والتنفيذي (Financial & Executive KPIs)</div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Total Bookings</div>
+                    <div class="kpi-value">148,767</div>
+                    <div class="kpi-sub">إجمالي الحجوزات المطلوبة</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Total Revenue</div>
+                    <div class="kpi-value">$62,233,480</div>
+                    <div class="kpi-sub">إجمالي الإيرادات المحققة</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Avg Fare / Trip</div>
+                    <div class="kpi-value">$675</div>
+                    <div class="kpi-sub">متوسط سعر الرحلة المكتملة</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Total Distance</div>
+                    <div class="kpi-value">2,306,478 KM</div>
+                    <div class="kpi-sub">إجمالي المسافات المقطوعة</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Avg Revenue / KM</div>
+                    <div class="kpi-value">$26.98 / KM</div>
+                    <div class="kpi-sub">كفاءة العائد لكل كيلومتر</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Completed Trips</div>
+                    <div class="kpi-value">92,235</div>
+                    <div class="kpi-sub">عدد الرحلات الناجحة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Operations -->
+        <div class="kpi-section">
+            <div class="kpi-section-header sec-orange">2. العمليات ونسب الإلغاء (Operations & Cancellation KPIs)</div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Completion Rate</div>
+                    <div class="kpi-value">62.0%</div>
+                    <div class="kpi-sub">معدل نجاح واكتمال الرحلات</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Total Cancel Rate</div>
+                    <div class="kpi-value">25.2%</div>
+                    <div class="kpi-sub">معدل الإلغاء الإجمالي الكلي</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Driver Cancel Rate</div>
+                    <div class="kpi-value">18.1%</div>
+                    <div class="kpi-sub">26,778 رحلة ألغاها السائق</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Customer Cancel Rate</div>
+                    <div class="kpi-value">7.1%</div>
+                    <div class="kpi-sub">10,414 رحلة ألغاها الراكب</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">No Driver Found %</div>
+                    <div class="kpi-value">7.1%</div>
+                    <div class="kpi-sub">10,413 طلب بلا سائق متاح</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Incomplete Rate</div>
+                    <div class="kpi-value">6.0%</div>
+                    <div class="kpi-sub">8,927 رحلة توقفت بالمنتصف</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Fleet & Vehicles -->
+        <div class="kpi-section">
+            <div class="kpi-section-header sec-green">3. أداء الأسطول والمركبات (Fleet & Vehicle KPIs)</div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Top Vehicle (Volume)</div>
+                    <div class="kpi-value">Uber XL / Auto</div>
+                    <div class="kpi-sub">الأعلى طلباً من حيث الحجم</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Top Vehicle (Revenue)</div>
+                    <div class="kpi-value">Premier Sedan</div>
+                    <div class="kpi-sub">الأعلى تحقيقاً للدخل الكلي</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Premier Sedan Rev</div>
+                    <div class="kpi-value">$11,540,830</div>
+                    <div class="kpi-sub">إيراد الفئة الفاخرة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Demand & Peak -->
+        <div class="kpi-section">
+            <div class="kpi-section-header sec-purple">4. أنماط الطلب وأوقات الذروة (Demand Patterns & Peak Times)</div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Peak Demand Hour</div>
+                    <div class="kpi-value">18:00 (6 PM)</div>
+                    <div class="kpi-sub">ساعة الذروة المسائية</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Peak Demand Day</div>
+                    <div class="kpi-value">الجمعة والسبت</div>
+                    <div class="kpi-sub">الأعلى في أيام الأسبوع</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Weekend Demand %</div>
+                    <div class="kpi-value">28.5%</div>
+                    <div class="kpi-sub">حصة عطلة نهاية الأسبوع</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Customer Experience -->
+        <div class="kpi-section">
+            <div class="kpi-section-header sec-teal">5. تجربة العملاء والمسارات (Customer Experience & Routes)</div>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title">Avg Customer Rating</div>
+                    <div class="kpi-value">4.00 / 5.0 ⭐</div>
+                    <div class="kpi-sub">متوسط تقييم الركاب</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Avg Driver Rating</div>
+                    <div class="kpi-value">4.00 / 5.0 ⭐</div>
+                    <div class="kpi-sub">متوسط تقييم السائقين</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title">Top Payment Method</div>
+                    <div class="kpi-value">UPI & Cash</div>
+                    <div class="kpi-sub">طرق الدفع الأكثر استخداماً</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 4: Charts -->
+    <div class="section">
+        <div class="section-title">📈 رابعاً: جميع الرسوم البيانية المنفذة في الداشبورد (12 Charts)</div>
+        <div class="charts-grid">
+            <div class="chart-item">
+                <div class="chart-name">1. Revenue by Vehicle Type</div>
+                <div class="chart-type">📊 Clustered Column Chart</div>
+                <div class="chart-desc">مقارنة إجمالي الإيرادات المالية المحققة لكل نوع من أنواع المركبات الـ 7.</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">2. Revenue by Day of Week</div>
+                <div class="chart-type">📊 Column Chart</div>
+                <div class="chart-desc">توزيع الدخل المالي على مدار أيام الأسبوع ومقارنة العطلات بأيام العمل.</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">3. Booking Status Breakdown</div>
+                <div class="chart-type">🍩 Doughnut Chart</div>
+                <div class="chart-desc">توزيع نسب الحالات (مكتملة 62%، ملغاة بسائق 18%، ملغاة بعميل 7%، بلا سائق 7%، غير مكتملة 6%).</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">4. Top Driver Cancel Reasons</div>
+                <div class="chart-type">📊 Horizontal Bar Chart</div>
+                <div class="chart-desc">ترتيب أسباب إلغاء السائقين (أعطال السيارة، مشاكل مع العميل، زيادة الركاب).</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">5. Top Customer Cancel Reasons</div>
+                <div class="chart-type">📊 Horizontal Bar Chart</div>
+                <div class="chart-desc">أسباب إلغاء العملاء (تغير الخطط، طلب السائق الإلغاء، تأخر السائق، التكييف).</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">6. 24-Hour Peak Demand Curve</div>
+                <div class="chart-type">📈 Smoothed Line Chart</div>
+                <div class="chart-desc">منحنى انسيابي يوضح حجم الطلب على مدار الـ 24 ساعة وإبراز ذروة السادسة مساءً.</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">7. Bookings by Day of Week</div>
+                <div class="chart-type">📊 Column Chart</div>
+                <div class="chart-desc">توضيح حجم الحجوزات وعدد الرحلات اليومية في الأسبوع.</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">8. Booking Volume by Vehicle</div>
+                <div class="chart-type">📊 Clustered Column Chart</div>
+                <div class="chart-desc">مقارنة حجم الطلب وعدد الحجوزات لكل نوع سيارة.</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">9. Average Fare by Vehicle</div>
+                <div class="chart-type">📊 Column Chart</div>
+                <div class="chart-desc">مقارنة متوسط تكلفة الرحلة الواحدة لكل فئة أسطول.</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">10. Payment Method Breakdown</div>
+                <div class="chart-type">🍩 Doughnut Chart</div>
+                <div class="chart-desc">حصة طرق الدفع الـ 5 (UPI, Cash, Credit Card, Debit Card, Wallet).</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">11. Top 10 Busiest Routes</div>
+                <div class="chart-type">📊 Horizontal Bar Chart</div>
+                <div class="chart-desc">أكثر 10 مسارات نشاطاً بين مناطق الانطلاق والوصول في المدينة.</div>
+            </div>
+            <div class="chart-item">
+                <div class="chart-name">12. Trip Distance Distribution</div>
+                <div class="chart-type">📊 Stacked Bar Chart</div>
+                <div class="chart-desc">توزيع الرحلات حسب المسافة (قصيرة < 5كم، متوسطة 5-15كم، طويلة > 15كم).</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        تم إعداد هذا التقرير كجزء من مشروع دورة محلل البيانات (Route C7 Data Analyst Course) • تم الحفظ بصيغة PDF قياسية.
+    </div>
+
+</body>
+</html>
